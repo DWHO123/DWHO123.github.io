@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Notebook Letter & Talk by Khalid</title>
+<style>
+  body {
+    margin: 0; padding: 0;
+    font-family: 'Courier New', Courier, monospace;
+    color: #333;
+    background: #fff;
+  }
+  .page {
+    display: none;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 20px;
+    box-shadow: 0 0 15px #ccc;
+    border-radius: 10px;
+    background: #fffef5;
+  }
+  .active {
+    display: block;
+  }
+  /* Notebook background and styling */
+  #page1 {
+    background: url('notebook_bg.jpg') no-repeat center/cover;
+    min-height: 400px;
+    padding: 40px 60px;
+    box-sizing: border-box;
+    border-radius: 15px;
+    color: #3a2e27;
+  }
+  #typedLetter {
+    font-size: 20px;
+    white-space: pre-wrap;
+    min-height: 180px;
+    border: 1px solid #d3c5a6;
+    background: #faf5e4;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 1px 5px rgba(0,0,0,0.1);
+    font-family: 'Georgia', serif;
+    line-height: 1.5;
+  }
+  button {
+    display: block;
+    margin: 30px auto 0;
+    padding: 12px 40px;
+    border: none;
+    background-color: #815b2b;
+    color: #fff;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(129,91,43,0.6);
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background-color: #6a4820;
+  }
+  /* Page 2 styles */
+  #page2 img {
+    display: block;
+    max-width: 280px;
+    margin: 0 auto 15px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #aaa;
+  }
+  #audioControls {
+    display: block;
+    margin: 10px auto 30px;
+    width: 90%;
+    max-width: 600px;
+  }
+  #lyrics {
+    max-width: 600px;
+    margin: 0 auto;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    white-space: pre-wrap;
+    background: #fffef5;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #d3c5a6;
+    box-shadow: inset 0 1px 0 #fff;
+    height: 200px;
+    overflow-y: auto;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+
+<!-- Page 1 Notebook with typing animated letter -->
+<div id="page1" class="page active">
+  <div id="typedLetter"></div>
+  <button id="nextBtn">Next</button>
+</div>
+
+<!-- Page 2 Song with album photo, audio, lyrics -->
+<div id="page2" class="page">
+  <img src="album_cover.jpg" alt="[translate:Album cover of Talk by Khalid]" />
+  <audio id="audioControls" controls src="talkbykhalidfr4ncine.mp3.mp3"></audio>
+  <div id="lyrics"></div>
+  <button id="backBtn">Back</button>
+</div>
+
+<script>
+  const typedLetter = document.getElementById('typedLetter');
+  const nextBtn = document.getElementById('nextBtn');
+  const page1 = document.getElementById('page1');
+  const page2 = document.getElementById('page2');
+  const backBtn = document.getElementById('backBtn');
+  const audio = document.getElementById('audioControls');
+  const lyricsDiv = document.getElementById('lyrics');
+
+  // Letter content to type
+  const letterContent = `Habadu Francine!,\n\n Love you to the ends of the earth and the depths of this universe. WOOHOOO \n\n`;
+
+  // Type the letter with initial 1 second delay
+  function typeLetter(text, element, speed = 100) {
+    element.textContent = '';
+    let i = 0;
+    setTimeout(() => {
+      const timer = setInterval(() => {
+        element.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(timer);
+      }, speed);
+    }, 1000); // 1 second delay before typing
+  }
+
+  // Lyrics array with times and lines from your timestamps
+  const lyrics = [
+    [25, "Can we just talk?"],
+    [28, "Can we just talk? :)"],
+    [29, "Talk about where we're going"],
+    [32, "Before we get lost"],
+    [35, "Lend me your thoughts"],
+    [36, "Can't get what we want without knowing"],
+    [39, "I've never felt like this before"],
+    [42, "I apologize if I'm moving too far"],
+    [46, "Can we just talk?"],
+    [49, "Can we just talk? (:"],
+    [51, "Figure out where we're going"],
+    [54, "Yeah"],
+    [56, "Started off right"],
+    [57, "I can see it in your eyes"],
+    [59, "I can tell that you're wanting more"],
+    [62, "What's been on your mind?"],
+    [64, "There's no reason we should hide"],
+    [66, "Tell me something I ain't heard before"],
+    [69, "Oh, I've been dreamin bout it"],
+    [74, "And it's you I'm on"],
+    [78, "So stop thinkin bout it"],
+    [82, "Can we just talk?"],
+    [84, "Can we just talk? 😜"],
+    [86, "Talk about where we're going"],
+    [89, "Before we get lost"],
+    [91, "Lend me your thoughts (Yeah)"],
+    [93, "Can't get what we want without knowing (No)"],
+    [95, "I've never felt like this before"],
+    [99, "I apologize if I'm moving too far"],
+    [103, "Can we just talk?"],
+    [105, "Can we just talk? 😎"],
+    [107, "Figure out where we're going"],
+    [110, "Oh, nah"],
+    [112, "Penthouse view, left some flowers in the room"],
+    [115, "I'll make sure I leave the door unlocked"],
+    [119, "Now I'm on the way"],
+    [121, "Swear I won't be late"],
+    [123, "I'll be there by five o'clock"],
+    [126, "Oh, you've been dreamin' 'bout it"],
+    [131, "And I'm what you want"],
+    [134, "So stop thinkin' 'bout it"],
+    [139, "Can we just talk?"],
+    [140, "Can we just talk? 😊"],
+    [143, "Talk about where we're going"],
+    [145, "Before we get lost"],
+    [148, "Lend me your thoughts (Yeah)"],
+    [149, "Can't get what we want without knowing"],
+    [152, "I've never felt like this before"],
+    [156, "I apologize if I'm moving too far"],
+    [159, "Can we just talk?"],
+    [162, "Can we just talk? 😂"],
+    [163, "Figure out where we're going"]
+  ];
+
+  // Update lyrics display as audio plays
+  audio.addEventListener('timeupdate', () => {
+    let currentTime = Math.floor(audio.currentTime);
+    for (let i = lyrics.length - 1; i >= 0; i--) {
+      if (currentTime >= lyrics[i][0]) {
+        lyricsDiv.textContent = lyrics[i][1];
+        break;
+      }
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    page1.classList.remove('active');
+    page2.classList.add('active');
+  });
+
+  backBtn.addEventListener('click', () => {
+    audio.pause();
+    page2.classList.remove('active');
+    page1.classList.add('active');
+  });
+
+  window.onload = () => {
+    typeLetter(letterContent, typedLetter, 70);
+  };
+</script>
+
+</body>
+</html>
